@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Surprise for Anam</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+:root{--mint:#b7f7d1;--green:#48d597;--deep:#071b16;--panel:#102b22}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;overflow-x:hidden;background:radial-gradient(circle at 50% 0%,#174b36 0,#0b261e 42%,#061510 100%);color:#effff5;font-family:'DM Sans',sans-serif}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.18;background-image:radial-gradient(#b7f7d1 1px,transparent 1px);background-size:28px 28px}
+.wrap{position:relative;z-index:2;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:30px 16px}
+.card{width:min(680px,100%);text-align:center;padding:34px 25px 30px;border:1px solid #7ce6ad45;border-radius:28px;background:linear-gradient(145deg,#153b2deF,#0b211bf2);box-shadow:0 24px 80px #0008;position:relative;overflow:hidden}
+.eyebrow{letter-spacing:3px;text-transform:uppercase;font-size:11px;color:#a6eec5;font-weight:700}
+h1{font-family:'Great Vibes',cursive;font-weight:400;font-size:clamp(48px,11vw,78px);line-height:1.05;color:#b7f7d1;text-shadow:0 4px 28px #4ee49a35;margin:15px 0 12px}
+.sub{color:#d5f2e1;line-height:1.7;font-size:15px;max-width:490px;margin:0 auto}
+button{border:0;border-radius:999px;padding:15px 27px;margin-top:27px;background:linear-gradient(135deg,#a9f4c5,#45d18d);color:#082217;font-weight:800;font-size:15px;letter-spacing:.3px;cursor:pointer;box-shadow:0 8px 28px #48d59745;transition:.2s}
+button:hover{transform:translateY(-3px);box-shadow:0 12px 34px #48d59770}
+.small{font-size:12px;color:#9fcbb1;margin-top:15px}
+#reveal{display:none;animation:appear .9s ease both}
+.score-label{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:#a6eec5;margin-top:22px}
+.score{font-size:clamp(76px,18vw,126px);font-weight:700;line-height:1;color:#f0fff5;margin:8px 0;text-shadow:0 0 35px #56e69b50}
+.score span{font-size:26px;color:#a8e9c2}
+.message{font-size:16px;line-height:1.8;color:#e2f8eb;max-width:520px;margin:18px auto 0}
+.babli{color:#b7f7d1;font-weight:700}
+.tips{margin:28px auto 0;text-align:left;max-width:520px;background:#071b16a8;border:1px solid #7ce6ad35;border-radius:18px;padding:20px 22px}
+.tips h3{margin:0 0 12px;color:#b7f7d1;font-size:15px}
+.tips ul{margin:0;padding-left:20px;color:#c8e8d5;font-size:13px;line-height:1.9}
+.signature{margin-top:24px;color:#a9d9bc;font-size:13px}
+.curtain{position:fixed;z-index:5;inset:0;display:flex;pointer-events:none}
+.curtain:before,.curtain:after{content:"";width:50%;height:100%;background:linear-gradient(110deg,#0a3b28,#145b3c 55%,#0b2d20);box-shadow:inset 0 0 45px #03130d}
+.curtain:before{border-right:2px solid #b7f7d155}
+.curtain.open:before{animation:leftOpen 1.5s cubic-bezier(.7,0,.2,1) forwards}
+.curtain.open:after{animation:rightOpen 1.5s cubic-bezier(.7,0,.2,1) forwards}
+@keyframes leftOpen{to{transform:translateX(-105%)}}
+@keyframes rightOpen{to{transform:translateX(105%)}}
+.balloon{position:fixed;bottom:-130px;width:42px;height:54px;border-radius:50% 50% 46% 46%;z-index:1;opacity:.8;animation:floatUp linear infinite}
+.balloon:after{content:"";position:absolute;width:1px;height:55px;background:#d5ffe2aa;left:50%;top:53px}
+.balloon:before{content:"";position:absolute;bottom:-5px;left:17px;border-left:4px solid transparent;border-right:4px solid transparent;border-top:7px solid currentColor}
+@keyframes floatUp{to{transform:translateY(-120vh) rotate(12deg);opacity:0}}
+@keyframes appear{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+footer{font-size:11px;color:#7fae91;margin-top:24px}
+@media(max-width:480px){.card{padding:30px 18px}.message{font-size:14px}.tips{padding:17px}}
+</style>
+</head>
+<body>
+<div class="curtain" id="curtain"></div>
+<div id="balloons"></div>
+<main class="wrap">
+<section class="card">
+  <div id="intro">
+    <div class="eyebrow">A tiny surprise, just for you 🌿</div>
+    <h1>Hey, Anam!</h1>
+    <p class="sub">Before the surprise, answer one little question… 👀</p>
+    <div style="max-width:420px;margin:25px auto 0">
+      <p style="font-weight:700;color:#b7f7d1;font-size:18px;margin-bottom:14px">What Arman called you? 💚</p>
+      <input id="answerInput" type="text" placeholder="Type your answer..." autocomplete="off" style="width:100%;padding:15px 18px;border-radius:14px;border:1px solid #7ce6ad70;background:#071b16;color:#effff5;font:inherit;outline:none;text-align:center;font-size:16px">
+      <button id="checkBtn" style="margin-top:16px">Submit answer ✨</button>
+    </div>
+    <div class="small">P.S. You know this one, Babli! 😂</div>
+  </div>
+  <div id="wrongPopup" role="dialog" aria-modal="true" aria-labelledby="wrongTitle" style="display:none;position:fixed;z-index:20;inset:0;background:#000a;align-items:center;justify-content:center;padding:22px">
+    <div style="width:min(420px,100%);padding:28px 22px;border-radius:24px;text-align:center;background:linear-gradient(145deg,#173d2c,#0b211b);border:1px solid #7ce6ad80;box-shadow:0 20px 70px #0009">
+      <div style="font-size:36px">😭😂</div>
+      <h2 id="wrongTitle" style="color:#b7f7d1;margin:10px 0;font-size:24px">Oye Anammmm!</h2>
+      <p style="font-size:19px;line-height:1.6;margin:0;color:#fff">Abe anamdiii shi ans dal na 😂</p>
+      <p style="color:#a9d9bc;margin:12px 0 0">— From Banti 💚</p>
+      <button id="retryBtn" style="margin-top:20px">Okay, try again 😅</button>
+    </div>
+  </div>
+  <div id="reveal">
+    <div class="eyebrow">You did it, Babli! 🌱</div>
+    <h1>Congratulations!</h1>
+    <p class="sub">One test down. One big step forward.</p>
+    <div class="score-label">Your test score</div>
+    <div class="score">480<span>/720</span></div>
+    <p class="message">Congratulations bro! 🎉 This is your <b>first step towards your NEET journey</b>. So proud of you, <span class="babli">Babli</span>! Keep believing in yourself, keep showing up, and remember — this is only the beginning. Your best is still ahead of you. 💚</p>
+    <div class="tips">
+      <h3>🌿 A few tips for your next test</h3>
+      <ul>
+        <li>Analyse every wrong and skipped question — understand the reason, not just the answer.</li>
+        <li>Revise NCERT regularly, especially Biology and Chemistry facts.</li>
+        <li>Practise Physics numericals daily and note down tricky formulas.</li>
+        <li>Attempt the next mock with a calm mind and focus on accuracy.</li>
+      </ul>
+    </div>
+    <p class="message">Small progress every day becomes a big result one day. Don't compare your journey with anyone else's. You've got this! 🌷</p>
+    <div class="signature">— Your best friend, cheering for you always 💚</div>
+  </div>
+  <footer>Made with good vibes & lots of green · @madebyarman</footer>
+</section>
+</main>
+<script>
+const colors=['#69e6a3','#a7f3c7','#d0ff8f','#4fc3a1','#b7d96b'];
+const balloonBox=document.getElementById('balloons');
+for(let i=0;i<17;i++){
+ const b=document.createElement('div'); b.className='balloon';
+ b.style.left=(Math.random()*100)+'%'; b.style.background=colors[i%colors.length];
+ b.style.color=colors[i%colors.length]; b.style.animationDuration=(12+Math.random()*13)+'s';
+ b.style.animationDelay=(-Math.random()*22)+'s'; b.style.transform='scale('+(0.65+Math.random()*.7)+')';
+ balloonBox.appendChild(b);
+}
+function checkAnswer(){
+ const answer=document.getElementById('answerInput').value.trim().toLowerCase();
+ if(answer==='babli'){
+  document.getElementById('intro').style.display='none';
+  document.getElementById('reveal').style.display='block';
+  const curtain=document.getElementById('curtain'); curtain.classList.add('open');
+  setTimeout(()=>curtain.style.display='none',1600);
+ }else{
+  document.getElementById('wrongPopup').style.display='flex';
+ }
+}
+document.getElementById('checkBtn').addEventListener('click',checkAnswer);
+document.getElementById('answerInput').addEventListener('keydown',e=>{if(e.key==='Enter')checkAnswer()});
+document.getElementById('retryBtn').addEventListener('click',()=>{
+ document.getElementById('wrongPopup').style.display='none';
+ document.getElementById('answerInput').focus();
+});
+</script>
+</body>
+</html>

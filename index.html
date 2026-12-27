@@ -13,7 +13,7 @@
 body{margin:0;min-height:100vh;overflow-x:hidden;background:radial-gradient(circle at 50% 0%,#174b36 0,#0b261e 42%,#061510 100%);color:#effff5;font-family:'DM Sans',sans-serif}
 body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.18;background-image:radial-gradient(#b7f7d1 1px,transparent 1px);background-size:28px 28px}
 .wrap{position:relative;z-index:2;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:30px 16px}
-.card{width:min(680px,100%);text-align:center;padding:34px 25px 30px;border:1px solid #7ce6ad45;border-radius:28px;background:linear-gradient(145deg,#153b2deF,#0b211bf2);box-shadow:0 24px 80px #0008;position:relative;overflow:hidden}
+.card{width:min(680px,100%);text-align:center;padding:34px 25px 30px;border:1px solid #7ce6ad45;border-radius:28px;background:linear-gradient(145deg,#153b2def,#0b211bf2);box-shadow:0 24px 80px #0008;position:relative;overflow:hidden}
 .eyebrow{letter-spacing:3px;text-transform:uppercase;font-size:11px;color:#a6eec5;font-weight:700}
 h1{font-family:'Great Vibes',cursive;font-weight:400;font-size:clamp(48px,11vw,78px);line-height:1.05;color:#b7f7d1;text-shadow:0 4px 28px #4ee49a35;margin:15px 0 12px}
 .sub{color:#d5f2e1;line-height:1.7;font-size:15px;max-width:490px;margin:0 auto}
@@ -30,7 +30,7 @@ button:hover{transform:translateY(-3px);box-shadow:0 12px 34px #48d59770}
 .tips h3{margin:0 0 12px;color:#b7f7d1;font-size:15px}
 .tips ul{margin:0;padding-left:20px;color:#c8e8d5;font-size:13px;line-height:1.9}
 .signature{margin-top:24px;color:#a9d9bc;font-size:13px}
-.curtain{position:fixed;z-index:5;inset:0;display:flex;pointer-events:none}
+.curtain{position:fixed;z-index:5;inset:0;display:none;pointer-events:none}
 .curtain:before,.curtain:after{content:"";width:50%;height:100%;background:linear-gradient(110deg,#0a3b28,#145b3c 55%,#0b2d20);box-shadow:inset 0 0 45px #03130d}
 .curtain:before{border-right:2px solid #b7f7d155}
 .curtain.open:before{animation:leftOpen 1.5s cubic-bezier(.7,0,.2,1) forwards}
@@ -97,19 +97,17 @@ footer{font-size:11px;color:#7fae91;margin-top:24px}
 const colors=['#69e6a3','#a7f3c7','#d0ff8f','#4fc3a1','#b7d96b'];
 const balloonBox=document.getElementById('balloons');
 for(let i=0;i<17;i++){
- const b=document.createElement('div'); b.className='balloon';
- b.style.left=(Math.random()*100)+'%'; b.style.background=colors[i%colors.length];
- b.style.color=colors[i%colors.length]; b.style.animationDuration=(12+Math.random()*13)+'s';
- b.style.animationDelay=(-Math.random()*22)+'s'; b.style.transform='scale('+(0.65+Math.random()*.7)+')';
- balloonBox.appendChild(b);
+ const b=document.createElement('div'); b.className='balloon'; b.style.left=(Math.random()*100)+'%'; b.style.background=colors[i%colors.length]; b.style.color=colors[i%colors.length]; b.style.animationDuration=(12+Math.random()*13)+'s'; b.style.animationDelay=(-Math.random()*22)+'s'; b.style.transform='scale('+(0.65+Math.random()*.7)+')'; balloonBox.appendChild(b);
 }
 function checkAnswer(){
  const answer=document.getElementById('answerInput').value.trim().toLowerCase();
  if(answer==='babli'){
   document.getElementById('intro').style.display='none';
   document.getElementById('reveal').style.display='block';
-  const curtain=document.getElementById('curtain'); curtain.classList.add('open');
-  setTimeout(()=>curtain.style.display='none',1600);
+  const curtain=document.getElementById('curtain');
+  curtain.style.display='flex';
+  requestAnimationFrame(()=>curtain.classList.add('open'));
+  setTimeout(()=>{curtain.style.display='none';},1600);
  }else{
   document.getElementById('wrongPopup').style.display='flex';
  }
